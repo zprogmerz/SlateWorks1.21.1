@@ -61,15 +61,15 @@ public class Slate_work implements ModInitializer {
     public void onInitialize() {
         AutoConfig.register(SlateWorkConfig.class, JanksonConfigSerializer::new);
 
-        SlateWorksBlockRegistry.init();
+        //SlateWorksBlockRegistry.init();
         //SlateWorksPatternRegistry.init(); //пересенно в миксин из-за кривой работы коннектора
         //SlateWorksFrameRegistry.init();
         SlateWorksComponents.init();
         //SlateWorksAttributeRegistry.init();
         //SlateWorksImageComponents.init();
 
-        ItemStorage.SIDED.registerSelf(SlateWorksBlockRegistry.STORAGE_LOCI_ENTITY);
-        ItemStorage.SIDED.registerSelf(SlateWorksBlockRegistry.HOTBAR_LOCI_ENTITY);
+        //ItemStorage.SIDED.registerSelf(SlateWorksBlockRegistry.STORAGE_LOCI_ENTITY);
+        //ItemStorage.SIDED.registerSelf(SlateWorksBlockRegistry.HOTBAR_LOCI_ENTITY);
 
         CastingEnvironment.addCreateEventListener( (a,b) -> a.addExtension(new CircleAmbitChanges(a)));
 

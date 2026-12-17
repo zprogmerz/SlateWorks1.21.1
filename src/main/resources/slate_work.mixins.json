@@ -18,7 +18,8 @@
     "MixinHexActions",
     "MixinHexAttributes",
     "MixinHexContinuationTypes",
-    "MixinHexImageComponents"
+    "MixinHexImageComponents",
+    "MixinHexItems"
   ],
   "injectors": {
     "defaultRequire": 1

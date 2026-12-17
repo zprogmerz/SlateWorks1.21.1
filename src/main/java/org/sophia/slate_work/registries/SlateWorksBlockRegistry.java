@@ -111,7 +111,12 @@ public class SlateWorksBlockRegistry {
             .icon(() -> new ItemStack(AMBIT_LOCI))
             .displayName(Text.translatable("itemGroup.slate_work")).build();
 
+    private static boolean initialized = false;
+
     public static void init(){
+        if (initialized) return;
+        initialized = true;
+
         for (var e : BLOCK_REGISTRY.entrySet()){
             Registry.register(Registries.BLOCK, e.getKey(),e.getValue());
         }
