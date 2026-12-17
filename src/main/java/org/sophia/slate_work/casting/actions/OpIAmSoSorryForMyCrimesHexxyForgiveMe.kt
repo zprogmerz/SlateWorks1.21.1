@@ -58,14 +58,14 @@ object OpIAmSoSorryForMyCrimesHexxyForgiveMe : Action {
         }
 
         val bounds = env.circleState().bounds
-        val offset = when(facing) {
+        val offset = kotlin.math.abs(when(facing) {
             Direction.NORTH -> bounds.enclosingBox().minZ - pos.z
             Direction.SOUTH -> bounds.enclosingBox().maxZ - pos.z
-            Direction.EAST -> bounds.enclosingBox().minX - pos.x
-            Direction.WEST -> bounds.enclosingBox().maxX - pos.x
+            Direction.EAST -> bounds.enclosingBox().maxX - pos.x
+            Direction.WEST -> bounds.enclosingBox().minX - pos.x
             Direction.DOWN -> bounds.enclosingBox().minY - pos.y
             Direction.UP -> bounds.enclosingBox().maxY - pos.y
-        }
+        })
 
         val blocks: MutableList<BlockPos> =
             BlockPos.stream(pos.offset(facing), pos.offset(facing, offset.roundToInt()))
